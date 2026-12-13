@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Temporary files created while extracting images from the supplied profile.
+profile-converted.pptx
+profile-contact.jpg
+profile-extracted/
