@@ -1,40 +1,22 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, ClipboardCheck, Microscope, ShieldCheck } from "lucide-react";
+import { EnquiryBand, PageIntro, Photo, SpecTable, TextLink } from "@/components/Primitives";
 
-export const metadata: Metadata = { title: "Quality & Certifications" };
-
+export const metadata: Metadata = { title: "Manufacturing & Quality", description: "See how Metal Crowns approaches crown forming, liner fitting, plastic closure moulding, decoration and quality management.", alternates: { canonical: "/quality" } };
+const process = [
+  ["Crown forming", "Metal shell forming for the specified crown profile and gauge"],
+  ["Liner fitting", "Clear or opaque liners fitted to crown construction"],
+  ["Plastic closures", "Compression moulding for documented bottle-neck families"],
+  ["Decoration", "Printing, embossing or coding options discussed with the specification"],
+] as const;
 const standards = [
-  ["ISO 9001:2015", "Quality management systems"],
-  ["ISO 14001:2015", "Environmental management systems"],
-  ["ISO 45001:2018", "Occupational health and safety"],
-  ["ISO 22000:2018", "Food safety management systems"],
-  ["FSSC 22000", "Food Safety System Certification"],
-  ["SMETA 7", "Sedex Members Ethical Trade Audit"],
-  ["SGP", "Supplier Guidelines Principles Audit; Green status"],
-  ["UN Global Compact", "Membership"],
-  ["Science Based Targets initiative", "Membership"],
-  ["EcoVadis", "Sustainability assessment"],
-  ["CyberVadis", "Cybersecurity assessment"],
-  ["Kenya Association of Manufacturers", "Industry membership"],
-  ["Federation of Kenya Employers", "Employer membership"],
-];
+  ["ISO 9001:2015", "Quality management"], ["ISO 14001:2015", "Environmental management"],
+  ["ISO 45001", "Occupational health and safety"], ["ISO 22000", "Food safety management"],
+] as const;
 
-export default function QualityPage() {
-  return (
-    <main>
-      <section className="page-hero quality-hero"><div className="page-hero-content"><div className="eyebrow light"><span /> Quality, health &amp; safety</div><h1>Trust in every<br /><em>detail.</em></h1><p>Our approach brings product quality, food safety and workplace care into every stage of closure manufacturing.</p><Link className="button button-lime" href="/contact">Ask about our standards <ArrowUpRight size={17} /></Link></div><Image src="/images/quality-checks.jpg" alt="Closure production equipment on the factory floor" fill priority className="cover-img" /></section>
-
-      <section className="quality-intro section-pad"><div><div className="eyebrow"><span /> Made to be relied on</div><h2>Reliable products<br /><em>start with reliable process.</em></h2></div><div className="quality-copy"><p>Quality is central to our work, from design and material preparation through forming, lining, print and delivery. Our metal crown and plastic closure operations use established production technologies and defined quality management systems to help customers get consistent products on their lines.</p><p>We work with beverage producers whose packaging requirements are exacting. That means careful attention to fit, seal performance, decoration, traceability and food safety, supported by experienced teams across our operations.</p><p>Health and safety is part of the same commitment. The company profile sets zero incidents as the only acceptable outcome for our employees, partners and communities.</p></div></section>
-
-      <section className="quality-process"><div className="quality-process-image"><Image src="/images/crown-lined.jpg" alt="Crown caps with fitted liners" fill className="cover-img" /><span>LINER AND CLOSURE FINISH</span></div><div className="quality-process-copy"><div className="eyebrow light"><span /> From specification to shipment</div><h2>Every step has<br /><em>a purpose.</em></h2><div className="process-list"><article><span>01</span><div><b>Understand the specification</b><p>We align closure format, neck finish, liner, gauge and decoration with the customer&apos;s product and bottling needs.</p></div></article><article><span>02</span><div><b>Manufacture with precision</b><p>Specialist crown and compression moulding lines shape closures designed for reliable fit and repeatable production.</p></div></article><article><span>03</span><div><b>Protect product and people</b><p>Quality, food safety, environmental care and employee safety form part of our management system commitments.</p></div></article></div></div></section>
-
-      <section className="standards-section section-pad"><div className="standards-intro"><div className="eyebrow"><span /> Management systems</div><h2>Standards that<br /><em>guide our work.</em></h2><p>The company profile lists the following certifications, audits and memberships. Please contact our team for current certificate copies and scope details.</p><Image src="/images/printing-studio.jpg" alt="Metal crown printing equipment" width={460} height={300} className="standards-photo" /></div><div className="standards-list">{standards.map(([name, description], index) => <article key={name}><span>0{index + 1}</span><div><b>{name}</b><small>{description}</small></div><BadgeCheck size={19} /></article>)}</div></section>
-
-      <section className="quality-note"><div className="quality-note-icon"><ClipboardCheck /></div><div><div className="eyebrow light"><span /> Customer confidence</div><h2>Built on <em>partnership.</em></h2><p>The profile records Heineken approval for crown cork supply, Coca-Cola authorization for primary packaging to its Africa Operating Unit, and PepsiCo approval for plastic closures and crown caps. Contact us for the documentation relevant to your product.</p><Link className="button button-lime" href="/contact">Request information <ArrowRight size={17} /></Link></div><div className="quality-decoration"><Microscope /></div></section>
-
-      <section className="simple-cta section-pad"><div><div className="eyebrow"><span /> Talk to our team</div><h2>Need a quality<br /><em>or technical document?</em></h2></div><Link href="/contact" className="button button-dark">Contact Metal Crowns <ArrowRight size={17} /></Link></section>
-    </main>
-  );
-}
+export default function Quality() { return <main id="main-content"><PageIntro eyebrow="Manufacturing & quality" title="A closure made to work on your line." description="Production capability and quality management matter together. Start with the technical requirement, then check the process and current documentation with our team." />
+  <section className="section shell split-section" id="manufacturing"><Photo src="/images/crown-pmc.jpg" alt="Crown cap manufacturing machinery" sizes="(max-width: 760px) 100vw, 52vw" /><div><p className="eyebrow">Manufacturing</p><h2>From shell and liner to finished closure.</h2><p>Metal Crowns’ published range covers metal crown caps and plastic closures. The existing company material describes crown forming, liner fitting, plastic closure moulding and decoration equipment.</p><p>For a production enquiry, share the bottle drawing, beverage, filling conditions and desired finish. That gives the team a concrete basis for reviewing fit and process choices.</p><TextLink href="/products#formats">Review closure formats</TextLink></div></section>
+  <section className="section section-tint"><div className="shell"><div className="section-heading"><div><p className="eyebrow">Process overview</p><h2>Capabilities to discuss</h2></div><p>Equipment and process options depend on the product specification; confirm current availability with the team.</p></div><SpecTable caption="Metal Crowns manufacturing process overview" headings={["Stage", "Purpose"]} rows={process} /></div></section>
+  <section className="section shell split-section reverse" id="standards"><Photo src="/images/quality-checks.jpg" alt="Quality-related production equipment at Metal Crowns" /><div><p className="eyebrow">Quality systems</p><h2>Ask for current scope and certificate copies.</h2><p>Metal Crowns’ existing public materials list quality, environmental, occupational health and safety, and food safety management standards. Certificate validity, site scope and product coverage should be checked against current documents.</p><p>Contact the team for current copies relevant to your procurement review.</p><TextLink href="/contact">Request quality information</TextLink></div></section>
+  <section className="section section-tint"><div className="shell"><SpecTable caption="Management standards listed on the existing Metal Crowns website" headings={["Standard", "Area"]} rows={standards} /><p className="table-note">Listed standards are sourced from the existing company website. This page does not assert current certification status or scope.</p></div></section>
+  <EnquiryBand title="Need a technical or quality review?" copy="Send the bottle specification and the records your procurement team needs. We will route your request to the right contact." />
+</main>; }
