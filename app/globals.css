@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Roboto+Condensed:wght@800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
-:root{--blue:#1C4486;--blue-tint:#f2f5fa;--gold:#ecd391;--gold-tint:#fbf8ef;--ink:#17212d;--body:#435060;--muted:#667180;--line:#d9dfe6;--white:#fff;--shell:1360px;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope','DM Sans',Arial,sans-serif}
+:root{--blue:#1C4486;--blue-tint:#f2f5fa;--gold:#ecd391;--gold-tint:#fbf8ef;--ink:#17212d;--body:#334155;--muted:#4b5563;--line:#d9dfe6;--white:#fff;--shell:1360px;--sans:'Inter',Arial,sans-serif;--display:'Space Grotesk','Inter',Arial,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:102px}
-body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit}
 img{max-width:100%}
@@ -319,3 +319,28 @@ tbody th{font-weight:700;width:28%}
 @media(max-width:1100px){.home-hero{min-height:calc(100svh - 74px)}.home-hero-copy{width:min(calc(100% - 64px),var(--shell))}}
 @media(max-width:760px){.home-hero{display:flex;min-height:max(680px,calc(100svh - 74px));padding:0}.home-hero-copy{width:calc(100% - 40px);padding:56px 0 112px}.home-hero .hero-photo-pair{inset:0;height:100%;min-height:0;padding:0}.home-hero .hero-photo-pair .photo{height:100%;min-height:0;border:0;border-radius:0;clip-path:none}.home-hero .hero-photo-pair::before{display:none}.home-hero .hero-gallery-controls{right:20px;bottom:20px}.home-hero .hero-gallery::after{background:linear-gradient(90deg,#10264fdc,#10264f8c 72%,#10264f70),linear-gradient(0deg,#10264f8c,transparent 55%)}.home-hero h1{font-size:clamp(39px,11.5vw,58px)}}
 @media(max-width:480px){.home-hero-copy{width:calc(100% - 40px)}}
+/* More legible type scale and stronger contrast across the site. */
+h1{font-size:clamp(48px,6vw,88px)}
+h2{font-size:clamp(36px,4vw,58px)}
+h3{font-size:clamp(25px,2.5vw,34px)}
+.eyebrow{font-size:13px;letter-spacing:.14em;color:#1c4486}
+.lede{font-size:clamp(19px,1.65vw,23px);line-height:1.65;color:#334155}
+.button{font-size:15px;min-height:54px}
+.text-link{font-size:15px}
+.nav-trigger,.nav-link{font-size:14px}
+.dropdown-links span{font-size:14px;color:#4b5563}
+.family-grid article p:not(.eyebrow),.split-section p:not(.eyebrow),.family-copy>p:not(.eyebrow){font-size:18px;line-height:1.75}
+.feature-list>div{font-size:21px}
+.table-note,.enquiry-email-note{font-size:14px;color:#4b5563}
+.contact-methods small,.footer-grid a:not(.brand),.footer-grid p{font-size:15px}
+.footer-grid h2{font-size:14px}
+.home-hero::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 24%,#ecd39120,transparent 34%)}
+.home-hero .eyebrow{font-size:14px;color:var(--gold);letter-spacing:.18em}
+.home-hero h1{font:800 clamp(72px,7.2vw,104px)/.92 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:-.025em;text-shadow:0 3px 28px #081c40a6}
+.home-hero .lede{max-width:640px;font-size:clamp(20px,1.8vw,25px);color:#fff;text-shadow:0 2px 14px #081c40a6}
+.home-hero .hero-footnote{font-size:13px;color:#fff}
+.page-intro{position:relative;overflow:hidden;background:linear-gradient(105deg,#f3f6fb 0%,#fff 76%)}
+.page-intro::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gold)}
+.page-intro h1{max-width:1040px;font-size:clamp(50px,6vw,84px)}
+@media(max-width:760px){body{font-size:16px}.eyebrow{font-size:12px}.button,.text-link{font-size:14px}.family-grid article p:not(.eyebrow),.split-section p:not(.eyebrow),.family-copy>p:not(.eyebrow){font-size:16px}.home-hero h1{font-size:clamp(58px,14vw,78px)}.home-hero h1 span{white-space:normal}.home-hero .lede{font-size:19px}.page-intro h1{font-size:clamp(44px,10vw,64px)}}
+@media(max-width:480px){.home-hero h1{font-size:clamp(54px,14vw,66px)}}
