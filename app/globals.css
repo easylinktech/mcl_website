@@ -286,4 +286,17 @@ tbody th{font-weight:700;width:28%}
 @media(min-width:761px) and (max-width:1100px){.home-hero{min-height:calc(100svh - 74px)}.hero-photo-pair{min-height:0;height:clamp(430px,65svh,580px);align-self:center}.customer-marquee{width:min(calc(100% - 64px),var(--shell))}}
 @media(max-width:760px){.home-hero{display:flex;flex-direction:column;min-height:calc(100svh - 74px)}.hero-photo-pair{flex:1 0 270px;height:auto;min-height:270px;padding:0 0 12px 12px}.hero-photo-pair::before{top:0;bottom:12px;width:5px}.hero-photo-pair .photo{border-top-right-radius:64px;clip-path:polygon(0 0,100% 0,100% 100%,32px 100%,0 calc(100% - 32px))}.customer-intro{grid-template-columns:1fr;gap:8px}.customer-intro h2{font-size:31px}.customer-section{padding:42px 0 48px}.customer-marquee{width:calc(100% - 40px)}}
 @media(max-width:480px){.home-hero h1 span{white-space:normal}.customer-logo{flex-basis:180px;width:180px}}
+/* Product photography: rounded frames and restrained movement keep every image legible. */
+.photo{border-radius:26px 8px 26px 8px;box-shadow:0 12px 32px #17212d12;isolation:isolate}
+.photo img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .45s ease;filter:saturate(.96)}
+.photo:hover img{transform:scale(1.035);filter:saturate(1.06)}
+.family-grid article:nth-child(even) .photo{border-radius:8px 26px 8px 26px}
+.family-visual .photo:first-child{border-radius:100px 22px 22px 22px}
+.family-visual .photo:last-child{border-radius:22px 100px 22px 22px}
+.split-section.reverse>.photo{border-radius:12px 58px 12px 58px}
+.split-section:not(.reverse)>.photo{border-radius:58px 12px 58px 12px}
+.button{transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.text-link svg{transition:transform .2s ease}
+.text-link:hover svg{transform:translate(3px,-3px)}
+@media(max-width:760px){.photo{border-radius:22px 7px 22px 7px}.family-visual .photo:first-child{border-radius:68px 16px 16px 16px}.family-visual .photo:last-child{border-radius:16px 68px 16px 16px}.split-section.reverse>.photo{border-radius:10px 42px 10px 42px}.split-section:not(.reverse)>.photo{border-radius:42px 10px 42px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand-preloader{display:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
