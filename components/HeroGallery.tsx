@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const slides = [
@@ -13,8 +12,6 @@ const slides = [
 
 export function HeroGallery() {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [interacting, setInteracting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -26,16 +23,12 @@ export function HeroGallery() {
   }, []);
 
   useEffect(() => {
-    if (paused || interacting || reducedMotion) return;
-    const timer = window.setInterval(() => setCurrent(index => (index + 1) % slides.length), 3000);
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => setCurrent(index => (index + 1) % slides.length), 7500);
     return () => window.clearInterval(timer);
-  }, [paused, interacting, reducedMotion]);
+  }, [reducedMotion]);
 
-  return <div className="hero-gallery photo" aria-label="Metal Crowns products and production" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
+  return <div className="hero-gallery photo" role="img" aria-label="Metal Crowns products and production">
     {slides.map((slide, index) => <div className={`hero-slide${current === index ? " is-current" : ""}`} aria-hidden={current !== index} key={slide.src}><Image src={slide.src} alt={slide.alt} fill priority={index === 0} sizes="(max-width: 760px) 100vw, 50vw" /></div>)}
-    <div className="hero-gallery-controls" aria-label="Hero image controls">
-      <button type="button" className="hero-gallery-pause" aria-label={paused ? "Play image gallery" : "Pause image gallery"} onClick={() => setPaused(value => !value)}>{paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}</button>
-      {slides.map((slide, index) => <button type="button" className={`hero-gallery-dot${current === index ? " is-current" : ""}`} aria-label={`Show image ${index + 1} of ${slides.length}`} aria-current={current === index ? "true" : undefined} onClick={() => setCurrent(index)} key={slide.src}><span /></button>)}
-    </div>
   </div>;
 }
