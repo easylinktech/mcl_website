@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
 :root{--blue:#1C4486;--blue-tint:#f2f5fa;--gold:#ecd391;--gold-tint:#fbf8ef;--ink:#17212d;--body:#334155;--muted:#4b5563;--line:#d9dfe6;--white:#fff;--shell:1360px;--sans:'Inter',Arial,sans-serif;--display:'Space Grotesk','Inter',Arial,sans-serif}
@@ -336,11 +336,12 @@ h3{font-size:clamp(22px,2.3vw,30px)}
 .footer-grid h2{font-size:13px}
 .home-hero::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 24%,#ecd39120,transparent 34%)}
 .home-hero .eyebrow{font-size:12px;color:var(--gold);letter-spacing:.17em}
-.home-hero h1{font:800 clamp(64px,6.3vw,88px)/.94 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:-.025em;text-shadow:0 3px 28px #081c40a6}
+.home-hero h1{font:500 clamp(54px,6.2vw,86px)/1.04 'Manrope',var(--display),Arial,sans-serif;letter-spacing:-.06em;text-shadow:0 3px 28px #081c40a6}
+.home-hero h1 em{display:inline-block;color:var(--gold);font:italic 400 1.03em/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.045em;text-shadow:0 3px 28px #081c40a6}
 .home-hero .lede{max-width:640px;font-size:clamp(18px,1.55vw,21px);color:#fff;text-shadow:0 2px 14px #081c40a6}
 .home-hero .hero-footnote{font-size:12px;color:#fff}
 .page-intro{position:relative;overflow:hidden;background:linear-gradient(105deg,#f3f6fb 0%,#fff 76%)}
 .page-intro::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gold)}
 .page-intro h1{max-width:1040px;font-size:clamp(46px,5.6vw,74px)}
-@media(max-width:760px){body{font-size:15px}.eyebrow{font-size:11px}.button,.text-link{font-size:13px}.family-grid article p:not(.eyebrow),.split-section p:not(.eyebrow),.family-copy>p:not(.eyebrow){font-size:15.5px}.home-hero h1{font-size:clamp(50px,12.5vw,66px)}.home-hero h1 span{white-space:normal}.home-hero .lede{font-size:17px}.page-intro h1{font-size:clamp(40px,9.4vw,60px)}}
-@media(max-width:480px){.home-hero h1{font-size:clamp(46px,12vw,54px)}}
+@media(max-width:760px){body{font-size:15px}.eyebrow{font-size:11px}.button,.text-link{font-size:13px}.family-grid article p:not(.eyebrow),.split-section p:not(.eyebrow),.family-copy>p:not(.eyebrow){font-size:15.5px}.home-hero h1{font-size:clamp(40px,10vw,58px);line-height:1.06}.home-hero .lede{font-size:17px}.page-intro h1{font-size:clamp(40px,9.4vw,60px)}}
+@media(max-width:480px){.home-hero h1{font-size:clamp(38px,10vw,48px)}}
