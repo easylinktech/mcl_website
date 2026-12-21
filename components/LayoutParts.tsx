@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { openEnquiryEvent, site } from "@/lib/site";
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 
 type Group = "products" | "quality" | "company";
 const groups: Record<Group, { label: string; links: { label: string; description: string; href: string }[] }> = {
@@ -76,5 +77,5 @@ export function Header() {
 }
 
 export function Footer() {
-  return <footer className="site-footer"><div className="shell footer-grid"><div className="footer-brand"><Link href="/" className="brand"><Image src="/images/mcl-logo.png" alt="" width={46} height={40} /><span>METAL CROWNS<small>LIMITED</small></span></Link><p>Crown caps and plastic closures for beverage bottling.</p></div><div><h2>Explore</h2><Link href="/products">Products</Link><Link href="/quality">Manufacturing & Quality</Link><Link href="/sustainability">Sustainability</Link></div><div><h2>Company</h2><Link href="/about">About & locations</Link><Link href="/guala-closures">Guala Closures</Link><Link href="/contact">Contact</Link></div><div><h2>Get in touch</h2><a href={`mailto:${site.email}`}>{site.email}</a><a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a><p>{site.address}</p></div></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Metal Crowns Limited</span><span>Manufacturing beverage closures since {site.founded}</span></div></footer>;
+  return <footer className="site-footer"><div className="shell footer-grid"><div className="footer-brand"><Link href="/" className="brand"><Image src="/images/mcl-logo.png" alt="" width={46} height={40} /><span>METAL CROWNS<small>LIMITED</small></span></Link><p>Crown caps and plastic closures for beverage bottling.</p></div><div><h2>Explore</h2><Link href="/products">Products</Link><Link href="/quality">Manufacturing & Quality</Link><Link href="/sustainability">Sustainability</Link></div><div><h2>Company</h2><Link href="/about">About & locations</Link><Link href="/guala-closures">Guala Closures</Link><Link href="/contact">Contact</Link></div><div><h2>Get in touch</h2><a href={`mailto:${site.email}`}>{site.email}</a><PhoneNumbers /><p>{site.address}</p></div></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Metal Crowns Limited</span><span>Manufacturing beverage closures since {site.founded}</span></div></footer>;
 }

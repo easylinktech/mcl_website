@@ -3,6 +3,7 @@
 import { ArrowUpRight, CircleCheck, Mail, MapPin, Phone, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { openEnquiryEvent, site } from "@/lib/site";
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 
 export function EnquiryDrawer() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -85,7 +86,7 @@ export function EnquiryDrawer() {
             <button className="button enquiry-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending enquiry…" : "Send enquiry"} <ArrowUpRight size={18} aria-hidden="true" /></button>
           </form>}
         </div>
-        <div className="enquiry-view-panel enquiry-contact-panel" aria-hidden={view !== "details"} inert={view !== "details"}><p className="eyebrow">Contact Metal Crowns</p><h3>Reach the team directly.</h3><a href={`mailto:${site.email}`}><Mail size={20} aria-hidden="true" /><span><small>Email</small><strong>{site.email}</strong></span><ArrowUpRight size={17} aria-hidden="true" /></a><a href={`tel:${site.phoneHref}`}><Phone size={20} aria-hidden="true" /><span><small>Telephone</small><strong>{site.phoneDisplay}</strong></span><ArrowUpRight size={17} aria-hidden="true" /></a><div className="enquiry-contact-address"><MapPin size={20} aria-hidden="true" /><span><small>Visit or write</small><strong>{site.address}</strong><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight size={15} aria-hidden="true" /></a></span></div><button type="button" className="text-link" onClick={() => { setView("form"); requestAnimationFrame(() => nameRef.current?.focus()); }}>Back to enquiry form <ArrowUpRight size={17} aria-hidden="true" /></button></div>
+        <div className="enquiry-view-panel enquiry-contact-panel" aria-hidden={view !== "details"} inert={view !== "details"}><p className="eyebrow">Contact Metal Crowns</p><h3>Reach the team directly.</h3><a href={`mailto:${site.email}`}><Mail size={20} aria-hidden="true" /><span><small>Email</small><strong>{site.email}</strong></span><ArrowUpRight size={17} aria-hidden="true" /></a><div className="enquiry-phone-row"><Phone size={20} aria-hidden="true" /><span><small>Telephone</small><PhoneNumbers /></span></div><div className="enquiry-contact-address"><MapPin size={20} aria-hidden="true" /><span><small>Visit or write</small><strong>{site.address}</strong><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight size={15} aria-hidden="true" /></a></span></div><button type="button" className="text-link" onClick={() => { setView("form"); requestAnimationFrame(() => nameRef.current?.focus()); }}>Back to enquiry form <ArrowUpRight size={17} aria-hidden="true" /></button></div>
         </div></div>
       </div>
     </dialog>
