@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { renderEnquiryEmail } from "@/lib/enquiry-email";
 import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -76,18 +77,7 @@ export async function POST(request: NextRequest) {
       to: recipient,
       replyTo: { name, address: email },
       subject: `${productFamily || "General"} enquiry — Metal Crowns`,
-      text: [
-        "New website enquiry",
-        "",
-        `Product family: ${productFamily || "To be discussed"}`,
-        `Name: ${name}`,
-        `Company: ${company}`,
-        `Email: ${email}`,
-        `Phone: ${phone || "Not provided"}`,
-        "",
-        "Requirement:",
-        message,
-      ].join("\n"),
+      ...renderEnquiryEmail({ name, company, email, phone, productFamily, message }),
     });
     return json("Enquiry sent. Our team will respond by email.", 200);
   } catch (error) {
