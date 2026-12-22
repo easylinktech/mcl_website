@@ -2,7 +2,7 @@ export const site = {
   name: "Metal Crowns Limited",
   founded: "1978",
   email: "contactus@metalcrowns.com",
-  phones: ["+254 722 209 648", "+254 731 310 165", "+254 731 310 800", "+254 731 310 800"],
+  phones: ["+254 722 209 648", "+254 731 310 165", "+254 731 310 800", "+254 731 310 975"],
   address: "P.O. Box 45484–00100, Nanyuki Road, Nairobi, Kenya",
   website: "https://www.metalcrowns.co.ke",
   mapUrl: "https://maps.app.goo.gl/BZfPyNCbnWjBYLei9",
